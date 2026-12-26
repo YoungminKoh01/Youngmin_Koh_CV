@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 서재 · Youngmin Koh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#252e29;font:15px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{border-bottom:1px solid #dedfd7;background:#fffefa}
+nav,main,.foot{width:min(1190px,93%);margin:auto}
+nav,.row,button,a{display:flex;align-items:center;gap:9px}
+nav{min-height:78px;color:#234f43}
+.brand{font: bold 23px Georgia,serif;letter-spacing:-.6px}
+.push{margin-left:auto}
+button,a{border:none;background:none;color:inherit;cursor:pointer;border-radius:8px;padding:8px 11px;font:inherit;font-size:14px;text-decoration:none;justify-content:center}
+button:hover,a:hover{background:#0001}
+button.solid{background:#224f43;color:white;font-weight:600;padding:10px 15px}
+button.solid:hover{background:#143b31}
+main{display:grid;grid-template-columns:266px minmax(0,1fr);gap:44px;margin-top:42px}
+h2,h1,p{margin:0}
+h2{font-size:21px;letter-spacing:-.7px}
+small,.muted,.foot{font-size:13px;color:#69736c}
+input,textarea,select{font:inherit;width:100%;padding:10px 12px;border-radius:8px;background:white;border:1px solid #d9dcd5;color:inherit}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #507968}
+#search{margin:18px 0 13px;font-size:14px}
+.book{width:100%;text-align:left;padding:15px 12px;justify-content:flex-start;gap:15px;margin-bottom:5px}
+.book[aria-current=true]{background:#e4ede6;color:#174935}
+.cover{flex:none;width:39px;height:55px;box-shadow:inset 4px 0 #0002,inset 5px 0 #fff3,1px 2px 2px #0002;border-radius:2px 4px 4px 2px;background:var(--ink);color:#f5d79b;font:20px Georgia;display:grid;place-items:center;border-bottom:3px double #fff9}
+.book b{display:block;font-size:16px;margin-bottom:3px}
+.hero{position:relative;isolation:isolate;background:var(--paper);border-radius:16px;padding:36px 38px;min-height:244px;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hero svg{position:absolute;right:0;bottom:0;z-index:-1;height:100%;width:60%}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper) 38%,transparent 70%);z-index:0}
+.hero>*:not(svg){position:relative;width:63%}
+h1{font:bold clamp(29px,3vw,43px)/1.32 Georgia,'Batang',serif;letter-spacing:-1px;margin:13px 0 7px}
+.kicker{font:bold 12px Georgia;letter-spacing:2.5px}
+.edit{width:fit-content!important;background:#fff9;font-size:13px;margin-top:22px;border:1px solid #0001}
+.bar{margin:30px 0 14px}
+.bar button{color:var(--ink);font-weight:600}
+details{background:#fffefa;border:1px solid #dedfd7;border-radius:12px;margin-bottom:13px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:21px 24px;font-size:18px;font-weight:700;letter-spacing:-.4px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-left:auto;flex:none}
+[open]>summary:after{transform:rotate(225deg)}
+.num{color:var(--ink);font:italic bold 21px Georgia}
+.inner{padding:0 25px 15px}
+.note{white-space:pre-wrap;line-height:1.9;color:#414c44}
+.inner>.note{background:var(--paper);border-radius:8px;padding:14px 18px;margin-bottom:14px}
+details details{border:0;border-radius:0;border-top:1px solid #e7e6df;margin:0;background:none}
+details details summary{font-size:16px;padding:15px 6px}
+details details .num{font:normal 15px Georgia}
+details details .note{padding:0 6px 12px}
+.actions{display:flex;gap:5px;color:var(--ink);margin-top:6px;flex-wrap:wrap}
+.actions button{font-size:13px}
+.add{border:1px dashed #b9c5bb;width:100%;color:var(--ink);padding:13px}
+.foot{border-top:1px solid #dedfd7;margin:44px auto;padding-top:18px;flex-wrap:wrap}
+dialog{border:none;border-radius:16px;padding:26px;width:min(480px,94%);color:inherit;background:#fffefa}
+dialog::backdrop{background:#102a2370}
+label{display:block;margin:15px 0;font-size:14px;font-weight:600}
+label>*{display:block;margin-top:5px;font-weight:400}
+.danger{color:#a22}
+@media(max-width:800px){
+main{display:block;margin-top:20px}
+nav{min-height:65px;gap:4px}
+.brand{font-size:18px}
+nav a{font-size:12px;padding:5px}
+#list{display:flex;overflow:auto;margin-bottom:18px}
+.book{width:auto;flex:none;max-width:235px;padding:9px}
+.cover{width:28px;height:40px}
+#search{margin:9px 0}
+.hero{padding:22px;min-height:205px}
+.hero svg{height:76%;width:70%}
+.hero>*:not(svg){width:75%}
+.bar{margin:20px 0 10px}
+summary{padding:16px;gap:11px;font-size:16px}
+.inner{padding:0 15px 10px}
+.foot span{width:100%}
+}
+</style>
+<header><nav>
+<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M18 30Q12 26 2 27V6Q12 5 18 10Q24 5 34 6V27Q24 26 18 30V10M6 11Q10 11 14 13M6 16Q10 16 14 18M22 13Q26 11 30 11M22 18Q26 16 30 16"/></svg>
+<span class="brand">Youngmin’s Library</span><a class="push" href="./">포트폴리오 ↗</a>
+</nav></header>
+<main>
+<aside><div class="row"><h2>내 책장</h2><small id="count"></small><button class="solid push" id="new">＋ 책 추가</button></div>
+<input type="search" placeholder="책 제목 또는 저자 검색" aria-label="책 검색" id="search">
+<div id="list"></div></aside>
+<article id="page"></article>
+</main>
+<div class="foot row"><span>기록은 이 브라우저에만 저장됩니다. 기기를 옮기기 전에 백업해 주세요.</span>
+<button class="push" id="backup">↓ 백업 저장</button><button id="restore">↑ 불러오기</button><input type="file" hidden id="file" accept=".json"></div>
+<dialog id="dialog"><form id="form"></form></dialog>
+<script>
+const $=s=>document.getElementById(s)
+const themes=[['숲','#245944','#e6eee2'],['바다','#275777','#e3eef5'],['노을','#903f2c','#fae9da'],['라일락','#604973','#eee8f5'],['황토','#795727','#f4edd7']]
+const demo=[{title:'독서 기록 사용법',author:'예시 도서',theme:0,chapters:[
+{title:'책 한 권을 기록하는 방법',note:'대제목에는 장 전체를 한두 문장으로 요약합니다. 소제목을 펼치면 주제별로 정리한 내용을 읽을 수 있습니다.',sections:[
+{title:'책마다 다른 표지 꾸미기',note:'‘책 추가’에서 제목과 저자를 입력하고 표지 색을 고르세요. ‘책 꾸미기’에서 언제든 변경할 수 있습니다.'},
+{title:'대제목과 소제목으로 요약하기',note:'‘대제목 추가’로 장을 만든 뒤, 장을 펼쳐 ‘소제목 추가’를 선택하세요. 두 단계 모두 각자의 요약을 작성할 수 있습니다.'}]},
+{title:'기록을 보관하고 옮기는 방법',note:'백업 파일에는 책장 전체와 각 장의 요약이 담깁니다.',sections:[{title:'다른 기기에서 이어 쓰기',note:'백업 저장으로 받은 파일을 다른 기기에서 불러오세요. 기존 책장에 추가됩니다.'}]}]}]
+const key='yk.reading.v1',esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let books=demo,idx=0
+try{books=JSON.parse(localStorage.getItem(key)??'null')??demo}catch{alert('저장된 기록을 읽지 못했습니다. 브라우저 설정을 확인해 주세요.')}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(books))}catch{alert('브라우저에 저장하지 못했습니다. 백업 저장을 이용해 주세요.')}
+ $('search').value='';render()
+}
+function landscape(){
+ let trees=''
+ for(let i=0;i<57;i++){
+ const x=92+i*7.6,y=268-(x-92)*.18+14*Math.sin(x/43),h=12+(i*37%23)+i*.42
+ trees+='<use href="#pine" transform="translate('+x+' '+y+') scale('+h/50+')"/>'
+ }
+ return `<svg viewBox="0 0 520 260" preserveAspectRatio="xMaxYMax slice" fill="currentColor" aria-hidden="true">
+ <defs><path id="pine" d="M0 -50L-7 -29L-4 -30L-11 -15L-6 -17L-14 -3H-1V3H1V-3H14L6 -17L11 -15L4 -30L7 -29Z"/></defs>
+ <circle cx="355" cy="90" r="41" fill="#e7ad68"/>
+ <path d="M0 196L140 145 181 149 238 110 263 119 307 96 368 136 414 99 441 106 520 50V260H0Z" opacity=".16"/>
+ <path d="M0 200Q103 190 183 163T311 150Q360 155 430 118T520 97V260H0Z" opacity=".32"/>
+ <path d="M0 220Q119 134 246 175T520 132V260H0Z" opacity=".54"/>
+ <path d="M0 260Q180 244 293 230T520 174V260Z"/>${trees}
+ <path d="M211 74q7 -2 12 5q1 -8 11 -10M252 53q5 0 8 4q2 -6 8 -7M261 83q5 -1 8 4q2 -6 8 -7" stroke="currentColor" stroke-width="2" fill="none"/></svg>`
+}
+function shelf(){
+ let q=$('search').value.trim().toLowerCase()
+ $('count').textContent=books.length+'권'
+ $('list').innerHTML=books.map((b,i)=>[b.title,b.author].join(' ').toLowerCase().includes(q)?
+ `<button class="book" aria-current="${i===idx}" onclick="choose(${i})"><span class="cover" style="--ink:${themes[b.theme][1]}">✳</span><span><b>${esc(b.title)}</b><small>${esc(b.author)||'저자 미입력'}</small></span></button>`:'').join('')||'<p class="muted">표시할 책이 없습니다.</p>'
+}
+function choose(i){idx=i;render();$('list').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function render(){
+ shelf()
+ const b=books[idx],page=$('page')
+ if(!b){page.innerHTML='<button class="solid" onclick="edit()">첫 책 추가하기</button>';return}
+ const [,ink,paper]=themes[b.theme]
+ page.style.cssText='--ink:'+ink+';--paper:'+paper
+ page.innerHTML=`<div class="hero">${landscape()}<div class="kicker">BOOK &nbsp; ${String(idx+1).padStart(2,'0')}</div><h1>${esc(b.title)}</h1><p>${esc(b.author)}</p><button class="edit" onclick="edit(idx)">✎ &nbsp;책 꾸미기</button></div>
+ <div class="bar row"><h2>목차</h2><small>${b.chapters.length}개 장</small><button class="push" id="toggle">모두 펼치기</button></div>
+ ${b.chapters.map((c,i)=>`<details id="c${i}" ${i===0?'open':''}><summary><span class="num">${String(i+1).padStart(2,'0')}</span>${esc(c.title)}</summary>
+ <div class="inner"><p class="note">${esc(c.note)||'대제목 편집에서 장 전체를 요약해 보세요.'}</p>
+ ${c.sections.map((s,j)=>`<details id="s${i}-${j}"><summary><span class="num">${i+1}.${j+1}</span>${esc(s.title)}</summary><p class="note">${esc(s.note)||'아직 작성한 요약이 없습니다.'}</p><div class="actions"><button onclick="edit(idx,${i},${j})">소제목 편집</button></div></details>`).join('')}
+ <div class="actions"><button onclick="edit(idx,${i},-1)">＋ 소제목 추가</button><button class="push" onclick="edit(idx,${i})">대제목 편집</button></div></div></details>`).join('')}
+ <button class="add" onclick="edit(idx,-1)">＋ 대제목 추가</button>`
+ const all=[...page.querySelectorAll('details')],toggle=$('toggle')
+ toggle.hidden=!all.length
+ if(!all.length)toggle.style.display='none'
+ function sync(){toggle.textContent=all.every(e=>e.open)?'모두 접기':'모두 펼치기'}
+ all.forEach(e=>e.ontoggle=sync)
+ toggle.onclick=()=>{const open=!all.every(e=>e.open);all.forEach(e=>e.open=open);sync()}
+ sync()
+}
+function edit(k=-1,i,j){
+ const book=i===undefined,chapter=!book&&j===undefined
+ const arr=book?books:chapter?books[k].chapters:books[k].chapters[i].sections
+ const n=book?k:chapter?i:j,obj=arr[n],label=book?'책':chapter?'대제목':'소제목'
+ const form=$('form'),dlg=$('dialog')
+ form.innerHTML=`<h2>${label} ${obj?'편집':'추가'}</h2>
+ <label>${book?'책 제목':label}<input id="title" required pattern=".*\\S.*" value="${esc(obj?.title??'')}"></label>
+ ${book?`<label>저자<input id="author" value="${esc(obj?.author??'')}"></label><label>표지 색상<select id="theme">${themes.map(([t],a)=>`<option value="${a}" ${a===obj?.theme?'selected':''}>${t}</option>`).join('')}</select></label>`:
+ `<label>${chapter?'장 전체 요약':'소제목 요약'}<textarea rows="8" id="note">${esc(obj?.note??'')}</textarea></label>`}
+ <div class="row">${obj?'<button type="button" class="danger" id="remove">삭제</button>':''}<button type="button" class="push" id="cancel">취소</button><button class="solid">저장</button></div>`
+ $('cancel').onclick=()=>dlg.close()
+ if(obj)$('remove').onclick=()=>{
+ if(!confirm('‘'+obj.title+'’ 및 하위 기록을 모두 삭제하시겠습니까?'))return
+ arr.splice(n,1);idx=Math.max(0,Math.min(idx,books.length-1));dlg.close();save()
+ if(!book&&!chapter)$('c'+i).open=true
+ }
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const a=obj??(book?{chapters:[]}:chapter?{sections:[]}:{})
+ a.title=$('title').value.trim()
+ if(book){a.author=$('author').value.trim();a.theme=Number($('theme').value)}
+ else a.note=$('note').value
+ const pos=obj?n:arr.push(a)-1
+ if(book)idx=pos
+ dlg.close();save()
+ if(!book){
+ const c=$('c'+(chapter?pos:i));c.open=true
+ const target=chapter?c:$('s'+i+'-'+pos);target.open=true;target.scrollIntoView({block:'nearest'})
+ }else choose(idx)
+ }
+ dlg.showModal()
+}
+$('new').onclick=()=>edit()
+$('search').oninput=shelf
+$('backup').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(books,null,2)],{type:'application/json'}))
+ a.download='reading-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ e.target.value=''
+ try{
+ const data=JSON.parse(await f.text())
+ const note=o=>typeof o.title==='string'&&typeof o.note==='string'
+ if(!Array.isArray(data)||!data.every(b=>typeof b.title==='string'&&typeof b.author==='string'&&Number.isInteger(b.theme)&&themes[b.theme]&&Array.isArray(b.chapters)&&b.chapters.every(c=>note(c)&&Array.isArray(c.sections)&&c.sections.every(note))))throw Error()
+ if(!data.length)return alert('빈 책장입니다.')
+ if(confirm(data.length+'권을 기존 책장에 추가할까요? 같은 책도 별도로 추가됩니다.')){
+ idx=books.length;books=books.concat(data);save();choose(idx)
+ }
+ }catch{alert('독서 기록 백업 파일을 확인해 주세요.')}
+}
+render()
+</script></html>

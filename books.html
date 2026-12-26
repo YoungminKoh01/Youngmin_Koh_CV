@@ -2,15 +2,17 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나의 서재 · Youngmin Koh</title>
+<title>서재</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#faf9f5;color:#252e29;font:15px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:#faf9f5;color:#252e29;font:16px/1.65 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 header{border-bottom:1px solid #dedfd7;background:#fffefa}
 nav,main,.foot{width:min(1190px,93%);margin:auto}
 nav,.row,button,a{display:flex;align-items:center;gap:9px}
 nav{min-height:78px;color:#234f43}
-.brand{font: bold 23px Georgia,serif;letter-spacing:-.6px}
+.brand{font-size:26px;font-weight:700;letter-spacing:-.6px}
 .push{margin-left:auto}
 button,a{border:none;background:none;color:inherit;cursor:pointer;border-radius:8px;padding:8px 11px;font:inherit;font-size:14px;text-decoration:none;justify-content:center}
 button:hover,a:hover{background:#0001}
@@ -28,12 +30,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid #507968}
 .book[aria-current=true]{background:#e4ede6;color:#174935}
 .cover{flex:none;width:39px;height:55px;box-shadow:inset 4px 0 #0002,inset 5px 0 #fff3,1px 2px 2px #0002;border-radius:2px 4px 4px 2px;background:var(--ink);color:#f5d79b;font:20px Georgia;display:grid;place-items:center;border-bottom:3px double #fff9}
 .book b{display:block;font-size:16px;margin-bottom:3px}
-.hero{position:relative;isolation:isolate;background:var(--paper);border-radius:16px;padding:36px 38px;min-height:244px;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.hero svg{position:absolute;right:0;bottom:0;z-index:-1;height:100%;width:60%}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--paper) 38%,transparent 70%);z-index:0}
-.hero>*:not(svg){position:relative;width:63%}
-h1{font:bold clamp(29px,3vw,43px)/1.32 Georgia,'Batang',serif;letter-spacing:-1px;margin:13px 0 7px}
-.kicker{font:bold 12px Georgia;letter-spacing:2.5px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;background:var(--paper);border-radius:16px;padding:25px 32px;color:var(--ink)}
+.hero>*{grid-column:1}
+.hero .edit{grid-column:2;grid-row:1/4;margin:0}
+h1{font-size:clamp(28px,3vw,38px);line-height:1.35;letter-spacing:-1px;margin:13px 0 7px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:2.5px}
 .edit{width:fit-content!important;background:#fff9;font-size:13px;margin-top:22px;border:1px solid #0001}
 .bar{margin:30px 0 14px}
 .bar button{color:var(--ink);font-weight:600}
@@ -43,13 +44,13 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-left:auto;flex:none}
 [open]>summary:after{transform:rotate(225deg)}
 .num:empty{display:none}
-.num{color:var(--ink);font:italic bold 21px Georgia}
+.num{color:var(--ink);font-size:19px;font-weight:700}
 .inner{padding:0 25px 15px}
 .note{white-space:pre-wrap;line-height:1.9;color:#414c44}
 .inner>.note{background:var(--paper);border-radius:8px;padding:14px 18px;margin-bottom:14px}
 details details{border:0;border-radius:0;border-top:1px solid #e7e6df;margin:0;background:none}
 details details summary{font-size:16px;padding:15px 6px}
-details details .num{font:normal 15px Georgia}
+details details .num{font-size:16px;font-weight:400}
 details details .note{padding:0 6px 12px}
 .actions{display:flex;gap:5px;color:var(--ink);margin-top:6px;flex-wrap:wrap}
 .actions button{font-size:13px}
@@ -63,15 +64,14 @@ label>*{display:block;margin-top:5px;font-weight:400}
 @media(max-width:800px){
 main{display:block;margin-top:20px}
 nav{min-height:65px;gap:4px}
-.brand{font-size:18px}
+.brand{font-size:22px}
 nav a{font-size:12px;padding:5px}
 #list{display:flex;overflow:auto;margin-bottom:18px}
 .book{width:auto;flex:none;max-width:235px;padding:9px}
 .cover{width:28px;height:40px}
 #search{margin:9px 0}
-.hero{padding:22px;min-height:205px}
-.hero svg{height:76%;width:70%}
-.hero>*:not(svg){width:75%}
+.hero{padding:20px;display:block}
+.hero .edit{margin-top:14px}
 .bar{margin:20px 0 10px}
 summary{padding:16px;gap:11px;font-size:16px}
 .inner{padding:0 15px 10px}
@@ -80,7 +80,7 @@ summary{padding:16px;gap:11px;font-size:16px}
 </style>
 <header><nav>
 <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M18 30Q12 26 2 27V6Q12 5 18 10Q24 5 34 6V27Q24 26 18 30V10M6 11Q10 11 14 13M6 16Q10 16 14 18M22 13Q26 11 30 11M22 18Q26 16 30 16"/></svg>
-<span class="brand">Youngmin’s Library</span><a class="push" href="./">포트폴리오 ↗</a>
+<span class="brand">서재</span><a class="push" href="./">포트폴리오 ↗</a>
 </nav></header>
 <main>
 <aside><div class="row"><h2>내 책장</h2><small id="count"></small><button class="solid push" id="new">＋ 책 추가</button></div>
@@ -136,7 +136,7 @@ STEP 4. 결국 당신의 의견은 빛나야 합니다 - ‘숫자 보고력’
 그래프는 숫자를 전달하는 가장 친절한 방법이다
 
 에필로그 숫자로 일하는 사람들에게`
-const firstBook={title:'숫자로 일하는 법',author:'',theme:0,printed:true,chapters:toc.split('\n\n').map(part=>{
+const firstBook={title:'숫자로 일하는 법',author:'노현태',theme:0,printed:true,chapters:toc.split('\n\n').map(part=>{
  const [title,...items]=part.split('\n')
  return {title,note:'',sections:items.map(title=>({title,note:''}))}
 })}
@@ -155,21 +155,10 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify(books))}catch{alert('브라우저에 저장하지 못했습니다. 백업 저장을 이용해 주세요.')}
  $('search').value='';render()
 }
-function landscape(){
- let trees=''
- for(let i=0;i<57;i++){
- const x=92+i*7.6,y=268-(x-92)*.18+14*Math.sin(x/43),h=12+(i*37%23)+i*.42
- trees+='<use href="#pine" transform="translate('+x+' '+y+') scale('+h/50+')"/>'
- }
- return `<svg viewBox="0 0 520 260" preserveAspectRatio="xMaxYMax slice" fill="currentColor" aria-hidden="true">
- <defs><path id="pine" d="M0 -50L-7 -29L-4 -30L-11 -15L-6 -17L-14 -3H-1V3H1V-3H14L6 -17L11 -15L4 -30L7 -29Z"/></defs>
- <circle cx="355" cy="90" r="41" fill="#e7ad68"/>
- <path d="M0 196L140 145 181 149 238 110 263 119 307 96 368 136 414 99 441 106 520 50V260H0Z" opacity=".16"/>
- <path d="M0 200Q103 190 183 163T311 150Q360 155 430 118T520 97V260H0Z" opacity=".32"/>
- <path d="M0 220Q119 134 246 175T520 132V260H0Z" opacity=".54"/>
- <path d="M0 260Q180 244 293 230T520 174V260Z"/>${trees}
- <path d="M211 74q7 -2 12 5q1 -8 11 -10M252 53q5 0 8 4q2 -6 8 -7M261 83q5 -1 8 4q2 -6 8 -7" stroke="currentColor" stroke-width="2" fill="none"/></svg>`
+function fillAuthor(b){
+ if(b.printed && b.title===firstBook.title && !b.author.trim())b.author=firstBook.author
 }
+books.forEach(fillAuthor)
 function shelf(){
  let q=$('search').value.trim().toLowerCase()
  $('count').textContent=books.length+'권'
@@ -183,7 +172,7 @@ function render(){
  if(!b){page.innerHTML='<button class="solid" onclick="edit()">첫 책 추가하기</button>';return}
  const [,ink,paper]=themes[b.theme]
  page.style.cssText='--ink:'+ink+';--paper:'+paper
- page.innerHTML=`<div class="hero">${landscape()}<div class="kicker">BOOK &nbsp; ${String(idx+1).padStart(2,'0')}</div><h1>${esc(b.title)}</h1><p>${esc(b.author)}</p><button class="edit" onclick="edit(idx)">✎ &nbsp;책 꾸미기</button></div>
+ page.innerHTML=`<div class="hero"><div class="kicker">BOOK &nbsp; ${String(idx+1).padStart(2,'0')}</div><h1>${esc(b.title)}</h1><p>${esc(b.author)}</p><button class="edit" onclick="edit(idx)">✎ &nbsp;책 꾸미기</button></div>
  <div class="bar row"><h2>목차</h2><small>${b.chapters.length}개 항목</small><button class="push" id="toggle">모두 펼치기</button></div>
  ${b.chapters.map((c,i)=>`<details id="c${i}" ${i===(b.printed&&b.chapters.length>1?1:0)?'open':''}><summary><span class="num">${b.printed?'':String(i+1).padStart(2,'0')}</span>${esc(c.title)}</summary>
  <div class="inner"><p class="note">${esc(c.note)||'대제목 편집에서 장 전체를 요약해 보세요.'}</p>
@@ -247,7 +236,7 @@ $('file').onchange=async e=>{
  if(!Array.isArray(data)||!data.every(b=>typeof b.title==='string'&&typeof b.author==='string'&&Number.isInteger(b.theme)&&themes[b.theme]&&Array.isArray(b.chapters)&&b.chapters.every(c=>note(c)&&Array.isArray(c.sections)&&c.sections.every(note))))throw Error()
  if(!data.length)return alert('빈 책장입니다.')
  if(confirm(data.length+'권을 기존 책장에 추가할까요? 같은 책도 별도로 추가됩니다.')){
- idx=books.length;books=books.concat(data);save();choose(idx)
+ data.forEach(fillAuthor);idx=books.length;books=books.concat(data);save();choose(idx)
  }
  }catch{alert('독서 기록 백업 파일을 확인해 주세요.')}
 }

@@ -42,6 +42,7 @@ summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;
 summary::-webkit-details-marker{display:none}
 summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-left:auto;flex:none}
 [open]>summary:after{transform:rotate(225deg)}
+.num:empty{display:none}
 .num{color:var(--ink);font:italic bold 21px Georgia}
 .inner{padding:0 25px 15px}
 .note{white-space:pre-wrap;line-height:1.9;color:#414c44}
@@ -93,14 +94,63 @@ summary{padding:16px;gap:11px;font-size:16px}
 <script>
 const $=s=>document.getElementById(s)
 const themes=[['숲','#245944','#e6eee2'],['바다','#275777','#e3eef5'],['노을','#903f2c','#fae9da'],['라일락','#604973','#eee8f5'],['황토','#795727','#f4edd7']]
-const demo=[{title:'독서 기록 사용법',author:'예시 도서',theme:0,chapters:[
-{title:'책 한 권을 기록하는 방법',note:'대제목에는 장 전체를 한두 문장으로 요약합니다. 소제목을 펼치면 주제별로 정리한 내용을 읽을 수 있습니다.',sections:[
-{title:'책마다 다른 표지 꾸미기',note:'‘책 추가’에서 제목과 저자를 입력하고 표지 색을 고르세요. ‘책 꾸미기’에서 언제든 변경할 수 있습니다.'},
-{title:'대제목과 소제목으로 요약하기',note:'‘대제목 추가’로 장을 만든 뒤, 장을 펼쳐 ‘소제목 추가’를 선택하세요. 두 단계 모두 각자의 요약을 작성할 수 있습니다.'}]},
-{title:'기록을 보관하고 옮기는 방법',note:'백업 파일에는 책장 전체와 각 장의 요약이 담깁니다.',sections:[{title:'다른 기기에서 이어 쓰기',note:'백업 저장으로 받은 파일을 다른 기기에서 불러오세요. 기존 책장에 추가됩니다.'}]}]}]
-const key='yk.reading.v1',esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-let books=demo,idx=0
-try{books=JSON.parse(localStorage.getItem(key)??'null')??demo}catch{alert('저장된 기록을 읽지 못했습니다. 브라우저 설정을 확인해 주세요.')}
+const toc=`프롤로그 숫자가 어려운 직장인들에게
+
+STEP 1. 복잡한 일을 단순하게 만듭니다 - ‘숫자 사고력’
+먼저 문제가 무엇인지 정확히 알아야 한다
+집중해야 할 숫자를 파악한다
+문제의 원인을 논리로 찾아낸다
+투자 대비 효과를 생각한다
+정의, 논리, 효과의 3요소가 일의 핵심이다
+용어의 의미를 정확히 이해한다
+일의 숫자는 어떻게 만들어졌을까?
+숫자로 인한 파급효과를 예측한다
+
+STEP 2. 쏟아지는 자료를 효율적으로 읽습니다 - ‘숫자 해석력’
+기본 숫자는 구구단처럼 암기한다
+명확한 기준은 숫자에 의미를 부여한다
+복잡한 업무와 데이터는 통계로 정리한다
+평균을 알면 숫자가 쉬워진다
+자료의 산포를 이해하면 진짜 필요한 숫자가 보인다
+이상치가 있어도 당황하지 않는다
+기간에 따라 의미가 달라진다
+상관관계와 인과관계는 엄연히 다르다
+
+STEP 3. 나에게 필요한 숫자를 찾습니다 - ‘숫자 구성력’
+정성적인 것은 정량화한다
+복잡한 것은 단순화한다
+반복되는 것은 규칙으로 만든다
+예상되는 것은 시나리오화한다
+다양한 요인은 가중치로 차별화한다
+중요한 것은 ABC로 분류한다
+비율로 수치를 조정한다
+일정은 역산해서 계획한다
+
+STEP 4. 결국 당신의 의견은 빛나야 합니다 - ‘숫자 보고력’
+보고는 전달과 이해의 과정이다
+보고의 핵심 메시지는 숫자가 완성한다
+숫자만으로 부족할 때는 논리와 합리를 추가한다
+가장 알아야 할 것은 차이가 발생한 이유다
+정보의 우선순위를 생각한다
+정확한 숫자보다 쉬운 숫자에 더 집중한다
+그래프는 숫자를 전달하는 가장 친절한 방법이다
+
+에필로그 숫자로 일하는 사람들에게`
+const firstBook={title:'숫자로 일하는 법',author:'',theme:0,printed:true,chapters:toc.split('\n\n').map(part=>{
+ const [title,...items]=part.split('\n')
+ return {title,note:'',sections:items.map(title=>({title,note:''}))}
+})}
+const fingerprint=s=>Array.from(s).reduce((h,c)=>Math.imul(h^c.codePointAt(0),16777619),2166136261)
+const key='yk.reading.v2',esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let books=[firstBook],idx=0
+try{
+ const saved=localStorage.getItem(key)
+ if(saved!==null)books=JSON.parse(saved)
+ else{
+  const previous=JSON.parse(localStorage.getItem('yk.reading.v1')??'[]')
+  books.push(...previous.filter(b=>fingerprint(JSON.stringify(b))!==841950699))
+ }
+}catch{alert('저장된 기록을 읽지 못했습니다. 브라우저 설정을 확인해 주세요.')}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(books))}catch{alert('브라우저에 저장하지 못했습니다. 백업 저장을 이용해 주세요.')}
  $('search').value='';render()
@@ -124,7 +174,7 @@ function shelf(){
  let q=$('search').value.trim().toLowerCase()
  $('count').textContent=books.length+'권'
  $('list').innerHTML=books.map((b,i)=>[b.title,b.author].join(' ').toLowerCase().includes(q)?
- `<button class="book" aria-current="${i===idx}" onclick="choose(${i})"><span class="cover" style="--ink:${themes[b.theme][1]}">✳</span><span><b>${esc(b.title)}</b><small>${esc(b.author)||'저자 미입력'}</small></span></button>`:'').join('')||'<p class="muted">표시할 책이 없습니다.</p>'
+ `<button class="book" aria-current="${i===idx}" onclick="choose(${i})"><span class="cover" style="--ink:${themes[b.theme][1]}">✳</span><span><b>${esc(b.title)}</b><small>${esc(b.author)||''}</small></span></button>`:'').join('')||'<p class="muted">표시할 책이 없습니다.</p>'
 }
 function choose(i){idx=i;render();$('list').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
 function render(){
@@ -134,10 +184,10 @@ function render(){
  const [,ink,paper]=themes[b.theme]
  page.style.cssText='--ink:'+ink+';--paper:'+paper
  page.innerHTML=`<div class="hero">${landscape()}<div class="kicker">BOOK &nbsp; ${String(idx+1).padStart(2,'0')}</div><h1>${esc(b.title)}</h1><p>${esc(b.author)}</p><button class="edit" onclick="edit(idx)">✎ &nbsp;책 꾸미기</button></div>
- <div class="bar row"><h2>목차</h2><small>${b.chapters.length}개 장</small><button class="push" id="toggle">모두 펼치기</button></div>
- ${b.chapters.map((c,i)=>`<details id="c${i}" ${i===0?'open':''}><summary><span class="num">${String(i+1).padStart(2,'0')}</span>${esc(c.title)}</summary>
+ <div class="bar row"><h2>목차</h2><small>${b.chapters.length}개 항목</small><button class="push" id="toggle">모두 펼치기</button></div>
+ ${b.chapters.map((c,i)=>`<details id="c${i}" ${i===(b.printed&&b.chapters.length>1?1:0)?'open':''}><summary><span class="num">${b.printed?'':String(i+1).padStart(2,'0')}</span>${esc(c.title)}</summary>
  <div class="inner"><p class="note">${esc(c.note)||'대제목 편집에서 장 전체를 요약해 보세요.'}</p>
- ${c.sections.map((s,j)=>`<details id="s${i}-${j}"><summary><span class="num">${i+1}.${j+1}</span>${esc(s.title)}</summary><p class="note">${esc(s.note)||'아직 작성한 요약이 없습니다.'}</p><div class="actions"><button onclick="edit(idx,${i},${j})">소제목 편집</button></div></details>`).join('')}
+ ${c.sections.map((s,j)=>`<details id="s${i}-${j}"><summary><span class="num">${b.printed?'':(i+1)+'.'}${j+1}${b.printed?'.':''}</span>${esc(s.title)}</summary><p class="note">${esc(s.note)||'아직 작성한 요약이 없습니다.'}</p><div class="actions"><button onclick="edit(idx,${i},${j})">소제목 편집</button></div></details>`).join('')}
  <div class="actions"><button onclick="edit(idx,${i},-1)">＋ 소제목 추가</button><button class="push" onclick="edit(idx,${i})">대제목 편집</button></div></div></details>`).join('')}
  <button class="add" onclick="edit(idx,-1)">＋ 대제목 추가</button>`
  const all=[...page.querySelectorAll('details')],toggle=$('toggle')

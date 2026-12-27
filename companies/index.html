@@ -20,7 +20,7 @@ Object.assign(seed,{"website":"https://www.yuhan.co.kr/","careers":"https://yuha
 seed.modality='합성의약품 · 바이오의약품';
 const groups=[['개요·철학',[['history','기업 개요 및 역사'],['mission','기업이념 · 미션'],['vision','비전 · 목표'],['slogan','핵심가치 · 슬로건'],['culture','기업문화 · 인재상']]],['제품·연구개발',[['products','대표약품 · 국내명과 해외명'],['rd','연구개발 전략 · 파이프라인'],['technology','제제 · 제조 기술'],['quality','품질 · 규제']]],['해외시장·거래처',[]],['수출 계획·투자',[]],['공장·생산',[]],['재무 분석',[]],['연차별 연봉',[]],['포트폴리오 분석',[]],['직무별 캐릭터',[]],['채용·자소서',[['role','지원 직무'],['fit','내 경험과의 접점'],['motivation','지원동기 소재'],['questions','자기소개서 문항'],['notes','개인 메모']]],['출처',[['sources','공식 자료'],['date','확인일'],['status','검증 상태']]]];
 const key='pharma-company-archive-v1';let data;try{data=JSON.parse(localStorage.getItem(key))}catch{}if(!Array.isArray(data))data=[{...seed}];if(!localStorage.getItem('atlas-seed-v2')){let d=data.find(x=>x.name==='유한양행');if(d){for(const k in seed)if(!d[k]||['조사 중','미확인','제약·바이오','https://www.yuhan.co.kr/'].includes(d[k]))d[k]=seed[k]}else data.push({...seed});localStorage.setItem('atlas-seed-v2','1');localStorage.setItem(key,JSON.stringify(data))}
-if(!localStorage.getItem('atlas-seed-v3')){let d=data.find(x=>x.name==='유한양행');if(d){const old={"name":"유한양행","business":"전문의약품 · 일반의약품 · 원료의약품 · 건강기능식품","history":"1926년 유일한 박사 창업. 2026년 창립 100주년. 전문경영인 체제와 사회환원을 기업 운영의 기반으로 삼아 왔습니다.","mission":"우수 의약품 생산 / 성실한 납세 / 기업이윤의 사회환원\n연구소 미션: To care for patients through our research in medicine","vision":"GREAT YUHAN, GLOBAL YUHAN\n환자 중심의 글로벌 선도 제약연구소. 의약품의 글로벌 접근성 확대.","slogan":"Progress & Integrity\n혁신·개선·진보 / 청렴·정직·성실\n공식 핵심가치이며 별도 광고 슬로건은 미확인.","products":"렉라자(레이저티닙) — 비소세포폐암 표적치료제\n안티푸라민 — 외용 진통소염제\n코푸시럽 — 기침·가래 관련 의약품","rd":"암·대사·중추신경계 질환에 연구 집중. 개방형 혁신 및 글로벌 파트너십, 기술수출, 차별화 신제품 개발.\n2024년 R&D 투자 2,688억 원(매출 대비 13.0%, 2024–2025 보고서 기준).\n렉라자: 국내 1·2차 치료제 출시, 미국 등에서 Rybrevant 병용 1차 치료제 출시(공식 파이프라인).","technology":"제품제제 채용 업무: 건강기능식품 제형 설계 및 스케일업, 신약·개량신약·제네릭·OTC 제제 설계 및 연구.\n구체적인 자체 제제 플랫폼 및 특허는 추가 조사 필요. 렉라자 기술이전은 신약 개발 성과이며 제제부문 단독 성과로 볼 수 없음.","culture":"연구소가 제시하는 조직문화: Brilliant, Exploratory, Significant, Timely.\n창업정신: 혁신과 신뢰, 정직과 책임. 실제 팀 업무문화는 별도 확인 필요.","quality":"우수 의약품 생산을 기업이념으로 명시. 제품 개발부터 생산·유통까지 품질관리 중시(2021–2022 지속가능경영보고서). 개별 사업장 GMP 인증은 추가 조사 필요.","role":"중앙연구소 제품제제 — 건강기능식품 제형 설계·스케일업 및 의약품 제제 연구. 관련 전공 석사, 영어 능통 우대(제공된 채용공고 기준).","fit":"개인 메모에 경험과의 접점을 기록하세요.","motivation":"기업 고유 근거: 환자 중심 연구소 미션, 차별화 신제품 개발, 글로벌 제품화 전략. 구체적인 제제 기술 사례를 추가 확인한 후 지원동기에 활용.","questions":"1. 유한양행 지원동기\n2. 성격 장단점 및 극복 경험\n3. 유일한 정신과 본인의 접점\n4. 생성형 AI 활용 및 결과물 개선\n5. 직무 핵심역량 두 가지 및 연구 사례","sources":"https://yuhan.co.kr/Introduce/Company/Ideology/\nhttps://100.yuhan.co.kr/founder.html\nhttps://yuhan.co.kr/research/vision/\nhttps://www.yuhan.co.kr/Research/ResearchDevelopment/Strategy/\nhttps://www.yuhan.co.kr/Research/ResearchDevelopment/RoadMap/\nhttps://yuhan.co.kr/Research/PipeLine/?top=y\nhttps://www.yuhan.co.kr/Customer/NoticeList/index.asp?Cateid=221&IDX=60539&mode=view&no=297\nhttps://www.yuhan.co.kr/common/file/%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%202024-2025.pdf?v=3","date":"2026-12-14","status":"공식 자료 확인 · 제제 특허 추가 조사"};for(const k in seed)if(!d[k]||d[k]===old[k])d[k]=seed[k];}localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('atlas-seed-v3','1')}if(!localStorage.getItem('atlas-modality-v1')){let d=data.find(x=>x.name==='유한양행');if(d&&!d.modality)d.modality=seed.modality;localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('atlas-modality-v1','1')}let selected=0,tab=0,editing=false;const el=id=>document.getElementById(id);function node(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}function btn(t,f,cls){let b=node('button',t,cls);b.onclick=f;return b}function save(){localStorage.setItem(key,JSON.stringify(data));list()}function list(){el('count').textContent=data.length+'개 기업 등록';el('rows').replaceChildren();data.forEach((d,i)=>{if(![...Object.values(d),...roleItems(d).flatMap(r=>[r.title,r.round,r.identity]),...(Object.hasOwn(productCatalog,d.name)?productCatalog[d.name].flat():[])].join(' ').toLowerCase().includes(el('q').value.toLowerCase()))return;let b=btn(d.name,()=>{selected=i;tab=0;editing=false;history.replaceState(null,'',location.pathname+location.search+(d.name===dw.name?'#daewon':d.name===bd.name?'#bd':d.name===ah.name?'#bi-ah':d.name===binex.name?'#binex':''));render()},'company'+(i===selected?' active':''));b.append(node('div',d.name===seed.name?'중앙연구소 · 제품제제 인턴':d.role||d.business||'미분류','muted'));el('rows').append(b)})}const sourceURLs=["https://yuhan.co.kr/Introduce/Company/Ideology/","https://100.yuhan.co.kr/founder.html","https://yuhan.co.kr/research/vision/","https://www.yuhan.co.kr/Research/ResearchDevelopment/Strategy/","https://www.yuhan.co.kr/Research/ResearchDevelopment/RoadMap/","https://yuhan.co.kr/Research/PipeLine/?top=y","https://www.yuhan.co.kr/Customer/NoticeList/index.asp?Cateid=221&IDX=60539&mode=view&no=297","https://www.yuhan.co.kr/common/file/%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%202024-2025.pdf?v=3","https://www.yuhan.co.kr/","https://yuhan.recruiter.co.kr","https://www.ogonggo.co.kr/jobs/24095","https://www.yuhan.co.kr/Introduce/Company/?top=y","https://www.yuhan.co.kr/Research/ResearchDevelopment/Facilities/","https://www.yuhan.co.kr/Products/List/?YPRD_IDX=2451&f=YPRD_TITLE&mode=view&q=%EC%BD%94%ED%91%B8%EC%8B%9C%EB%9F%BD","https://www.yuhan.co.kr/Products/List/?YPRD_IDX=1879&mode=view","https://www.yuhan.co.kr/common/file/%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%202024-2025.pdf?v=3#page=50","https://www.yuhan.co.kr/common/file/%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C2021-2022_%EA%B5%AD%EB%AC%B8.pdf#page=14","https://yuhan.co.kr/Invest/Manage/Finance/index.asp","https://kind.krx.co.kr/external/2026/03/12/002066/20260312004696/11011.htm","https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001200","https://dartbrief.com/disclosures/20261116001200","https://www.bosoop.com/stocks/000100/quarter/"];
+if(!localStorage.getItem('atlas-seed-v3')){let d=data.find(x=>x.name==='유한양행');if(d){const old={"name":"유한양행","business":"전문의약품 · 일반의약품 · 원료의약품 · 건강기능식품","history":"1926년 유일한 박사 창업. 2026년 창립 100주년. 전문경영인 체제와 사회환원을 기업 운영의 기반으로 삼아 왔습니다.","mission":"우수 의약품 생산 / 성실한 납세 / 기업이윤의 사회환원\n연구소 미션: To care for patients through our research in medicine","vision":"GREAT YUHAN, GLOBAL YUHAN\n환자 중심의 글로벌 선도 제약연구소. 의약품의 글로벌 접근성 확대.","slogan":"Progress & Integrity\n혁신·개선·진보 / 청렴·정직·성실\n공식 핵심가치이며 별도 광고 슬로건은 미확인.","products":"렉라자(레이저티닙) — 비소세포폐암 표적치료제\n안티푸라민 — 외용 진통소염제\n코푸시럽 — 기침·가래 관련 의약품","rd":"암·대사·중추신경계 질환에 연구 집중. 개방형 혁신 및 글로벌 파트너십, 기술수출, 차별화 신제품 개발.\n2024년 R&D 투자 2,688억 원(매출 대비 13.0%, 2024–2025 보고서 기준).\n렉라자: 국내 1·2차 치료제 출시, 미국 등에서 Rybrevant 병용 1차 치료제 출시(공식 파이프라인).","technology":"제품제제 채용 업무: 건강기능식품 제형 설계 및 스케일업, 신약·개량신약·제네릭·OTC 제제 설계 및 연구.\n구체적인 자체 제제 플랫폼 및 특허는 추가 조사 필요. 렉라자 기술이전은 신약 개발 성과이며 제제부문 단독 성과로 볼 수 없음.","culture":"연구소가 제시하는 조직문화: Brilliant, Exploratory, Significant, Timely.\n창업정신: 혁신과 신뢰, 정직과 책임. 실제 팀 업무문화는 별도 확인 필요.","quality":"우수 의약품 생산을 기업이념으로 명시. 제품 개발부터 생산·유통까지 품질관리 중시(2021–2022 지속가능경영보고서). 개별 사업장 GMP 인증은 추가 조사 필요.","role":"중앙연구소 제품제제 — 건강기능식품 제형 설계·스케일업 및 의약품 제제 연구. 관련 전공 석사, 영어 능통 우대(제공된 채용공고 기준).","fit":"개인 메모에 경험과의 접점을 기록하세요.","motivation":"기업 고유 근거: 환자 중심 연구소 미션, 차별화 신제품 개발, 글로벌 제품화 전략. 구체적인 제제 기술 사례를 추가 확인한 후 지원동기에 활용.","questions":"1. 유한양행 지원동기\n2. 성격 장단점 및 극복 경험\n3. 유일한 정신과 본인의 접점\n4. 생성형 AI 활용 및 결과물 개선\n5. 직무 핵심역량 두 가지 및 연구 사례","sources":"https://yuhan.co.kr/Introduce/Company/Ideology/\nhttps://100.yuhan.co.kr/founder.html\nhttps://yuhan.co.kr/research/vision/\nhttps://www.yuhan.co.kr/Research/ResearchDevelopment/Strategy/\nhttps://www.yuhan.co.kr/Research/ResearchDevelopment/RoadMap/\nhttps://yuhan.co.kr/Research/PipeLine/?top=y\nhttps://www.yuhan.co.kr/Customer/NoticeList/index.asp?Cateid=221&IDX=60539&mode=view&no=297\nhttps://www.yuhan.co.kr/common/file/%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%202024-2025.pdf?v=3","date":"2026-12-14","status":"공식 자료 확인 · 제제 특허 추가 조사"};for(const k in seed)if(!d[k]||d[k]===old[k])d[k]=seed[k];}localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('atlas-seed-v3','1')}if(!localStorage.getItem('atlas-modality-v1')){let d=data.find(x=>x.name==='유한양행');if(d&&!d.modality)d.modality=seed.modality;localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('atlas-modality-v1','1')}let selected=0,tab=0,editing=false;const el=id=>document.getElementById(id);function node(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}function btn(t,f,cls){let b=node('button',t,cls);b.onclick=f;return b}function save(){localStorage.setItem(key,JSON.stringify(data));list()}function list(){el('count').textContent=data.length+'개 기업 등록';el('rows').replaceChildren();data.forEach((d,i)=>{if(![...Object.values(d),...roleItems(d).flatMap(r=>[r.title,r.round,r.identity]),...(Object.hasOwn(productCatalog,d.name)?productCatalog[d.name].flat():[])].join(' ').toLowerCase().includes(el('q').value.toLowerCase()))return;let b=btn(d.name,()=>{selected=i;tab=0;editing=false;history.replaceState(null,'',location.pathname+location.search+(d.name===hu.name?'#huons':d.name===dw.name?'#daewon':d.name===bd.name?'#bd':d.name===ah.name?'#bi-ah':d.name===binex.name?'#binex':''));render()},'company'+(i===selected?' active':''));b.append(node('div',d.name===seed.name?'중앙연구소 · 제품제제 인턴':d.role||d.business||'미분류','muted'));el('rows').append(b)})}const sourceURLs=["https://yuhan.co.kr/Introduce/Company/Ideology/","https://100.yuhan.co.kr/founder.html","https://yuhan.co.kr/research/vision/","https://www.yuhan.co.kr/Research/ResearchDevelopment/Strategy/","https://www.yuhan.co.kr/Research/ResearchDevelopment/RoadMap/","https://yuhan.co.kr/Research/PipeLine/?top=y","https://www.yuhan.co.kr/Customer/NoticeList/index.asp?Cateid=221&IDX=60539&mode=view&no=297","https://www.yuhan.co.kr/common/file/%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%202024-2025.pdf?v=3","https://www.yuhan.co.kr/","https://yuhan.recruiter.co.kr","https://www.ogonggo.co.kr/jobs/24095","https://www.yuhan.co.kr/Introduce/Company/?top=y","https://www.yuhan.co.kr/Research/ResearchDevelopment/Facilities/","https://www.yuhan.co.kr/Products/List/?YPRD_IDX=2451&f=YPRD_TITLE&mode=view&q=%EC%BD%94%ED%91%B8%EC%8B%9C%EB%9F%BD","https://www.yuhan.co.kr/Products/List/?YPRD_IDX=1879&mode=view","https://www.yuhan.co.kr/common/file/%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%202024-2025.pdf?v=3#page=50","https://www.yuhan.co.kr/common/file/%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C2021-2022_%EA%B5%AD%EB%AC%B8.pdf#page=14","https://yuhan.co.kr/Invest/Manage/Finance/index.asp","https://kind.krx.co.kr/external/2026/03/12/002066/20260312004696/11011.htm","https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001200","https://dartbrief.com/disclosures/20261116001200","https://www.bosoop.com/stocks/000100/quarter/"];
 const sourceNames={
 0:'유한양행 · 기업이념',1:'유한양행 100주년 역사관 · 창업자 유일한',2:'유한양행 중앙연구소 · 미션과 비전',3:'유한양행 · 연구개발 전략',4:'유한양행 · 연구개발 로드맵',5:'유한양행 · 파이프라인 › 종양 › 렉라자',10:'오늘의 공고 · 2026 유한양행 제품제제 인턴 모집 (외부 게시본)',11:'유한양행 · 회사 개요',12:'유한양행 · 주요 연구설비 현황',13:'유한양행 제품정보 · 코푸시럽',14:'유한양행 제품정보 · 안티푸라민 연고',15:'2024–2025 지속가능경영보고서 · 품질 경영 및 소비자 안전 p.50',16:'2021–2022 지속가능경영보고서 · 중장기 경영 전략 p.14',17:'유한양행 IR · 요약 연결재무제표',18:'2025 사업보고서',19:'DART · 2026년 3분기보고서',20:'공시한입 · 1~9월 누적 실적',21:'보숲 · 7~9월 분기 실적'};
 const evidence={
@@ -32,7 +32,7 @@ const evidence={
  questions:Array(5).fill('기존 작성 메모 · 실제 지원서 문항 원문 미확인')
 };
 function cite(parent,id,section=''){
- const ref=Object.hasOwn(dwRefs,id)?dwRefs[id]:typeof id==='string'&&Object.hasOwn(binRefs,id)?binRefs[id]:typeof id==='string'&&Object.hasOwn(ahRefs,id)?ahRefs[id]:typeof id==='string'&&Object.hasOwn(bdRefs,id)?bdRefs[id]:null;const a=node('a',(ref?ref[0]:sourceNames[id])+(section?' › '+section:'')+' ↗','citation');
+ const ref=Object.hasOwn(huRefs,id)?huRefs[id]:Object.hasOwn(dwRefs,id)?dwRefs[id]:typeof id==='string'&&Object.hasOwn(binRefs,id)?binRefs[id]:typeof id==='string'&&Object.hasOwn(ahRefs,id)?ahRefs[id]:typeof id==='string'&&Object.hasOwn(bdRefs,id)?bdRefs[id]:null;const a=node('a',(ref?ref[0]:sourceNames[id])+(section?' › '+section:'')+' ↗','citation');
  a.href=ref?ref[1]:sourceURLs[id];a.target='_blank';a.rel='noopener noreferrer';parent.append(a);return a
 }
 const copyUpdates=new Map([
@@ -338,7 +338,7 @@ function showFit(cards,d){
  })
 }
 
-function atlasView(cards,key,isBin=false,isAh=false,isBD=false,isDW=false){
+function atlasView(cards,key,isBin=false,isAh=false,isBD=false,isDW=false,isHu=false){
  const trade=isDW&&key==='markets';
  let filter='전체';
  if(trade)dwTradeIntro(cards);
@@ -354,7 +354,7 @@ function atlasView(cards,key,isBin=false,isAh=false,isBD=false,isDW=false){
  }
  cards.append(bar)
  }
- const blocks=(isDW?dwAtlas:isBD?bdAtlas:isAh?ahAtlas:isBin?binSections:atlasSections)[key].map(([tag,title,...items])=>{
+ const blocks=(isHu?huAtlas:isDW?dwAtlas:isBD?bdAtlas:isAh?ahAtlas:isBin?binSections:atlasSections)[key].map(([tag,title,...items])=>{
  const card=node('section',undefined,'tile wide atlasCard');
  card.append(node('small',tag),node('h3',title));
  for(const [id,part,...lines] of items){
@@ -367,10 +367,10 @@ function atlasView(cards,key,isBin=false,isAh=false,isBD=false,isDW=false){
  }
  if(key==='plants'&&tag==='공장 현황')card.append(node('p','오송 신공장은 상업생산 개시가 확인되지 않아 집계에서 제외했습니다. 동시 생산 가능한 배치 수도 확인되지 않았습니다. 공장 전체 설비 용량(L), 연간 생산능력(정), 가동률(%)은 각각 다른 지표입니다.','metricNote'));
  cards.append(card);const raw=[tag,title,...items.flat(),key==='plants'?examples[tag]||'':''].join(' ');
- return [card,[raw,...(isDW||isBD||isBin||isAh?[]:matchProducts(seed.name,raw).map(x=>x[3]))].join(' ').toLowerCase()]
+ return [card,[raw,...(isHu||isDW||isBD||isBin||isAh?[]:matchProducts(seed.name,raw).map(x=>x[3]))].join(' ').toLowerCase()]
  });
  search.oninput=()=>{let n=0;for(const [card,txt] of blocks){card.hidden=(filter!=='전체'&&!filter.split('·').some(prefix=>txt.startsWith(prefix+' ·')))||!txt.includes((search.value||'').trim().toLowerCase());if(!card.hidden)n++}
- summary.textContent=n?n+'개 항목 · '+(isDW?dw.date:isBD||isAh?'2026.12.17':isBin?'2026.12.16':'2026.12.14')+' 확인':'검색 결과가 없습니다.'};search.oninput()
+ summary.textContent=n?n+'개 항목 · '+(isHu?hu.date:isDW?dw.date:isBD||isAh?'2026.12.17':isBin?'2026.12.16':'2026.12.14')+' 확인':'검색 결과가 없습니다.'};search.oninput()
 }
 
 function financials(cards){
@@ -979,21 +979,108 @@ if(!localStorage.getItem('atlas-daewon-v1')){
  else for(const [field,val] of Object.entries(dw))if(!saved[field])saved[field]=val;
  localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('atlas-daewon-v1','1')
 }
-function dwFinance(cards){
+
+const huBase='https://huons.com/kor/home.php?go=';
+const huNews=n=>huBase+'pds.list&num='+n+'&pds_type=9';
+const huRefs={
+ huJob:['고용24 · 모집 부문 및 접수 기간','https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=OEW&infoTypeGroup=tb_workinfoopen&wantedAuthNo=188756'],
+ huTeam:['잡다 · 제제전략팀 과천 공고','https://www.jobda.im/position/269446/jd'],
+ huTask:['히트뉴스 · 제제전략 업무 및 요건','https://slv.hitnews.co.kr/news/articleView.html?idxno=81638'],
+ huVision:['휴온스 · 경영이념',huBase+'vision'],
+ huLoc:['휴온스 · 제천 공장과 동암연구소',huBase+'location'],
+ huTab:['휴온스 · 휴시글로엠서방정',huBase+'item.view&num=547'],
+ huEye:['휴온스 · 제천 2공장 첫 출하',huNews(5374)],
+ huPlant:['더벨 · 2026년 상반기 주사제 가동률','https://www.thebell.co.kr/front/newsview.asp?code=0405&key=202609171007184800106553'],
+ huGlobal:['휴온스 · 해외 진출 및 미국 허가',huBase+'global'],
+ huUS:['휴온스 · 맥케슨 공급계약',huNews(5140)],
+ huPlan:['휴온스 · 2025년 4분기 IR 및 2026년 계획','https://www.huons.com/file/pds/5744_1/휴온스_실적발표_4Q25.pdf#page=10'],
+ huFin:['휴온스 · 연도별 연결 및 별도 재무제표',huBase+'finance2'],
+ huQ:['휴온스 · 2026년 3분기 잠정 실적과 전망 수정',huNews(5859)],
+ huPay:['잡코리아 · 직급별 추정 연봉','https://m.jobkorea.co.kr/Recruit/Co/Salary/26107888']
+};
+const hu={
+ name:'휴온스',business:'전문의약품 · 점안제와 주사제 · 건강기능식품',modality:'합성의약품 중심 · 바이오의약품은 연결 자회사 포함',
+ website:'https://huons.com/',careers:'https://huonsgroup.recruiter.co.kr/',posting:huRefs.huTeam[1],
+ date:'2026.12.27',status:'휴온스 법인 기준 · 2027년 1월 모집 · 접수 2026.12.07–12.27',
+ history:'휴온스그룹에서 의약품을 개발·생산하는 사업회사입니다. 제천에 두 공장을 두고 과천 동암연구소에서 연구개발을 수행합니다.\n2023년 제천 2공장에서 점안제를 처음 출하했고, 2026년에는 바이알 주사제 상업생산을 시작했습니다.',
+ mission:'신약 개발과 국제 품질 기준에 맞는 의약품 공급을 통해 고객과 구성원이 함께 성장하는 것을 목표로 합니다.',
+ vision:'건강한 내일을 여는 글로벌 헬스케어 기업',
+ slogan:'사회적 책임과 공감, 투명한 경영, 도전을 통한 가치 창출을 강조합니다.',
+ culture:'지원서에서는 투명성을 연구 행동으로 보여줄 수 있습니다. 예상과 다른 측정값을 발견했을 때 재시험 범위를 정한 이유와 확인 후에도 남은 한계를 설명합니다.',
+ products:'휴시글로엠서방정 5/50/1000 mg은 다파글리플로진·시타글립틴·메트포르민을 한 정에 담은 당뇨병 치료제입니다.\n오큐시스점안액은 트레할로스수화물을 함유한 제천 2공장 첫 출하 품목입니다.\n미국 공급계약 품목인 Lidocaine HCl Injection 1%는 5 mL 바이알에 담긴 국소마취제입니다.',
+ rd:'안구건조증 후보물질 HUC1-394는 2026년 7월 임상 2상 첫 환자를 등록했습니다. 소화기질환 후보물질 HUC1A-626은 2026년 유럽소화기학회에서 비임상 결과를 발표했습니다.',
+ technology:'휴시글로엠은 세 성분을 조합한 서방성 필름코팅정입니다. 면접에서는 혼합물의 공급 균일성과 완제품의 방출 특성을 어떤 시험으로 각각 평가할지 구분해 설명할 수 있습니다. 공개 제품 정보만으로 실제 제조공정이나 건식 코팅 적용 여부를 단정할 수 없습니다.',
+ quality:'미국에서는 농도와 용기에 따라 허가 이력을 따로 확인해야 합니다. 1% 리도카인 5 mL 바이알은 2020년 5월, 2% 5 mL 바이알은 2023년 6월에 승인을 받았습니다.',
+ role:'제제전략팀 · 신입 · 과천',
+ fit:'제약공학 석사 연구에서 원료 특성과 공정조건을 비교한 경험을 앞에 두고, 학사 GAN 연구의 모델 평가와 EU GMP 영문 보고서를 연결합니다.',
+ motivation:'휴온스 제제전략팀은 제제 실험을 수행하고 AI 제형 플랫폼을 개발하며 CTD 품질자료까지 검토합니다. 석사 연구에서 원료별로 모델을 다시 구성하고 재시험 결과를 대조한 경험을 바탕으로, 제형 후보를 비교할 때 어떤 조건에서 얻은 결과인지 추적할 수 있도록 정리하고 싶습니다.',
+ questions:'실제 지원서 문항은 미확인입니다. 면접 준비용 질문은 직무별 캐릭터 탭에 정리했습니다.',
+ notes:'약학·제약학·화학 등 관련 석사 모집입니다. 학위명은 Pharmaceutical Engineering으로 정확히 기재하고 제제 관련 과목과 졸업논문을 함께 제시합니다. CTD 문서 및 제네릭·개량신약 연구 경험에 대한 요건은 채용 원문을 우선합니다.',
+ sources:Object.values(huRefs).map(x=>x[1]).join('\n')
+};
+const huFields={history:['huLoc','huEye','huPlant'],mission:['huVision'],vision:['huVision'],slogan:['huVision'],culture:['huVision'],products:['huTab','huEye','huUS'],rd:['huQ'],technology:['huTab'],quality:['huGlobal','huUS'],role:['huTeam','huTask'],fit:['huTask'],motivation:['huTask'],notes:['huTask'],status:['huJob']};
+const huAtlas={
+ markets:[
+ ['미국 · 유통','맥케슨과 체결한 리도카인 공급계약',['huUS','2022년 계약','휴온스USA를 통해 미국 유통사 McKesson과 1% 리도카인염산염주사제 5 mL 바이알 공급계약을 체결했습니다.'],['huQ','2026년 3분기','회사는 이 분기에 미국 수출이 없었다고 밝혔습니다. 당시 계약만으로 현재 공급량이나 계약 지속 여부를 판단할 수 없습니다.']],
+ ['해외 · 품목 허가','미국 주사제 허가 이력',['huGlobal','회사 소개 기준','휴온스는 미국·유럽 등 50여 개국에 수출한 이력을 소개합니다. 미국에서 2017년 생리식염수 앰플에 이어 리도카인 등으로 허가 품목을 넓혔습니다.']]],
+ 'export-plan':[
+ ['수출 전략','주사제·점안제 수출 확대와 미국 유통망 확보',['huPlan','연초 계획','미국 유통사 입점과 수출 품목 확대를 추진하고 무균제제 GMP 시스템을 개선하는 계획을 제시했습니다.'],['huQ','11월 수정 전망','2026년 연결 매출 전망을 6,462억 원에서 5,846억 원으로 616억 원 낮췄습니다. 회사 전체 전망치이며 수출액이나 연간 확정 실적과는 구분됩니다.']],
+ ['연구 투자','분기 연구개발비 전년 동기 대비 13.9% 증가',['huQ','2026년 3분기','직전 분기 대비로도 21% 증가했습니다. 안구건조증 임상 진행과 소화기질환 후보의 비임상 연구가 공개됐습니다. AI 제형 플랫폼별 예산은 확인되지 않았습니다.']]],
+ plants:[
+ ['충북 제천','제천 1공장과 2공장',['huLoc','생산 거점','1공장은 바이오밸리로 100, 2공장은 바이오밸리로 137에 있습니다. 이번 채용 근무지인 과천 동암연구소는 별도 연구 거점입니다.']],
+ ['제천 2공장','점안제 출하에서 바이알 상업생산까지',['huEye','점안제','2023년 GMP 인증 후 오큐시스점안액을 출하했습니다.'],['huPlant','주사제','2026년 상반기 주사제 라인 평균 가동률은 9.2%였습니다. 이 수치는 점안제까지 포함한 공장 전체 가동률로 해석할 수 없습니다. 동시 생산 가능 배치 수는 미확인입니다.']]],
+ salary:[['직급별 참고치','사원 3,793만 원 · 대리 5,067만 원',['huPay','민간 추정치','잡코리아가 집계한 직급별 평균입니다. 석사 신입 제제전략팀 계약연봉과 1·3·5년차별 금액은 공개 근거가 부족합니다. 석사 경력 인정 여부와 고정급·성과급 범위를 확인해야 합니다.']]]
+};
+
+portfolioTitles[11]='Investigating Generative Adversarial Networks for Generating Synthetic DNA Sequences with Splice Sites';
+roleArchive[hu.name]=[{
+ id:'hu-formulation-202701',title:'제제전략팀',round:'2027년 1월 모집 · 신입 및 경력 3년 이하 · 과천 동암연구소',url:hu.posting,
+ job:'제제연구, AI 제형 플랫폼 기술개발, CTD 품질평가자료 작성·검토를 맡습니다. 관련 분야 석사 이상을 모집하며 CTD·허가 문서와 제네릭·개량신약 연구 경험을 명시했습니다.',
+ identity:'실험 결과가 예상과 다를 때 측정값과 모델을 다시 점검하고, 결론을 뒷받침하는 근거를 문서로 남기는 제제 연구자',
+ reason:'이번 공고에서 연구와 문서 검토를 함께 맡는 신입 직무입니다. 제제전략팀에는 분체 연구의 깊이와 모델 검증 경험을 함께 제시할 수 있습니다. 같은 공고의 QA 오퍼레이션은 경력직입니다.',
+ companyRefs:['huJob','huTask','huTeam'],
+ main:'Comil 건식 코팅 연구에서 원료의약품 3종을 대상으로 총 60개 조건을 각 2회 실험했습니다. 유동성 지표가 유독 낮은 조건을 발견한 뒤 두 조건에서 각각 두 번씩 추가 측정해 비교했습니다.',
+ second:'학사 GAN 프로젝트에서는 모델 설정을 조정하고 생성된 DNA 서열을 여러 지표로 평가했습니다. 일부 특징을 재현했지만 전체 다양성에는 한계가 있었습니다. 제형 예측에서도 평균 성능과 특정 원료에서의 오차를 따로 살피겠다는 판단 근거입니다.',
+ support:'EU GMP 과제에서 수입 정제와 현지 제조 점안제에 필요한 제조·시험·배치 인증 범위를 대조해 영문 보고서를 작성했습니다. 품질자료 검토에서도 문장별 근거를 원자료까지 추적하는 방식으로 활용할 수 있습니다.',
+ intro:'저는 실험 조건에 따라 달라지는 분체 유동성을 연구했습니다. 석사 논문에서 60개 조건을 반복 실험하고, 예상과 다른 값이 나온 조건은 추가 측정했습니다. 원료별로 모델을 다시 구성해 예측력과 재현성을 비교했습니다. 휴온스에서도 제형 후보를 평가할 때 예측이 잘 맞는 조건과 추가 실험이 필요한 조건을 구분해 연구팀에 전달하겠습니다.',
+ interview:'어떤 기준으로 모델을 신뢰하겠습니까?\n석사 연구에서는 적합도와 예측력, 모델 유효성, 재현성을 함께 확인했습니다. 제형 연구에서도 원료별로 예측값과 실측값을 비교하고, 오차가 집중되는 조건을 찾아 추가 실험의 우선순위를 정하겠습니다.',
+ limits:'석사 논문은 분체 유동성 연구이고 GAN은 DNA 서열 생성 과제입니다. AI 제형 플랫폼 구축, 상업용 서방정 개발, CTD 작성·제출 실무는 수행 경험으로 기재하지 않습니다.'
+}];
+fitProfiles[hu.name]={lead:'제제 실험에서 얻은 결과를 어디까지 신뢰할 수 있는지 설명하는 연구자',overview:'석사 논문으로 제제연구 역량을 보여주고, 학사 연구와 규제 과제로 모델 평가와 자료 검토 경험을 보완합니다.',points:[
+ ['제제연구','분체 유동성의 차이를 재확인한 과정','휴시글로엠은 세 성분을 담은 서방정입니다. 분체의 공급 특성은 고형제 개발에서 검토할 수 있는 주제입니다.',[['huTab','제품 정보']],roleArchive[hu.name][0].main,[[10,'석사 졸업논문']],'조건 선정과 재시험 이유를 함께 제시하면 실험 설계와 결과 해석을 모두 보여줄 수 있습니다.','유동성 지표가 낮았던 조건과 비교 조건을 추가 측정하고 원료별 모델의 적합성과 재현성을 검토했습니다.','분체 물성 자료만으로 완제품의 용출 성능을 판단할 수 없습니다.'],
+ ['AI 제형 플랫폼','모델이 재현하지 못한 특성까지 평가','공고에 AI 제형 플랫폼 기술개발이 포함됩니다.',[['huTask','플랫폼 개발']],'GAN의 학습 설정을 조정하고 3-mer 분포, Shannon entropy, DeepSplicer 결과를 대조했습니다.',[[11,'학사 졸업논문']],'모델을 평가할 때 지표 하나로 결론을 내리지 않은 경험입니다.','생성 서열에서 특징적인 패턴은 확인했지만 원본 데이터의 다양성 전체를 재현하지 못했습니다.','팀에서 담당한 범위는 파라미터 조정과 결과 검토입니다.'],
+ ['품질자료','문서에 적힌 주장과 원자료 대조','CTD 품질평가자료 작성과 검토를 담당합니다.',[['huTask','품질 문서']],'EU GMP 과제에서 제조소별 허가 활동과 Annex 16의 요건을 비교했습니다.',[[9,'EU GMP 과제']],'영문 자료에서 적용 범위를 확인하고 근거를 명시한 경험입니다.','수입 정제와 현지 제조 점안제의 품질시험과 배치 인증 요건을 구분해 영문 보고서에 정리했습니다.','규정 분석 과제이며 실제 품목허가 제출 경험과 구분합니다.']
+]};
+if(!localStorage.getItem('atlas-huons-v1')){
+ const saved=data.find(d=>d.name===hu.name);
+ if(saved){for(const [k,v] of Object.entries(hu))if(!(k in saved))saved[k]=v}
+ else data.push({...hu});
+ localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('atlas-huons-v1','1')
+}
+function companyFinance(cards,isHu){
+ const source=isHu?'huFin':'dwFin',company=isHu?'휴온스':'대원제약';
  const box=(title,wide=true)=>ahTile(cards,title,wide);
- const sales=[5269.52,5981.62,6054.35],op=[322.33,282.20,34.83],net=[234.63,90.45,-40.13];
+ const sales=isHu?[5520.07,5902.31,6207.68]:[5269.52,5981.62,6054.35],op=isHu?[560.02,396.95,456]:[322.33,282.20,34.83],net=isHu?[503.85,290.73,422.44]:[234.63,90.45,-40.13];
  const ratio=a=>a.map((v,i)=>100*v/sales[i]);
  const rows=[['매출액',sales],['영업이익',op],['영업이익률',ratio(op),true],['당기순이익',net],['순이익률',ratio(net),true]];
  const fmt=(v,p)=>p?v.toFixed(2)+'%':v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ if(isHu){
+ const top=box('2025년 연결 매출 6,207.68억 원 · 영업이익 456억 원');
+ top.append(node('p','매출은 전년 대비 5.2%, 영업이익은 14.9% 증가했습니다. 영업이익률은 6.73%에서 7.35%로 회복했지만 2023년 10.15%에는 미치지 못했습니다. 같은 기간 별도 매출은 5,290.40억 원에서 5,210.55억 원으로 감소했습니다. 연결 매출 증가에는 자회사 편입 시점도 고려해야 합니다.'));
+ cite(top,'huFin');cite(top,'huPlan');
+ const q=box('2026년 3분기 잠정 · 매출 1,440억 원, 영업손실 45억 원');
+ q.append(node('p','연결 분기 매출은 전년 동기 대비 6.3% 감소했습니다. 회사는 매출원가 상승과 연구개발비 증가, 미국 수출 제품 리콜 비용 추가 반영을 설명했습니다. 별도 매출에는 연속혈당측정기 사업 종료와 미국 수출 공백이 영향을 미쳤습니다.'));cite(q,'huQ')
+ }else{
  const top=box('2025년 연결 실적 · 매출 6,054억 원, 영업이익 35억 원');
  top.append(node('p','전년 대비 매출은 1.2% 늘었지만 매출원가는 218억 원 증가했습니다. 매출총이익이 145억 원 줄고 판관비와 경상연구개발비가 늘면서 영업이익률은 4.72%에서 0.58%로 낮아졌습니다.'),
  node('p','연결 순손실은 40.13억 원입니다. 대원제약 별도 기준으로는 매출 5,429.81억 원, 영업이익 123.12억 원, 순이익 81.05억 원입니다.'));cite(top,'dwFin');
- const chart=box('3개년 추이  ·  대원제약 연결',true),bar=node('div',undefined,'toolbar'),plot=node('div');
+ }
+ const chart=box('3개년 추이  ·  '+company+' 연결',true),bar=node('div',undefined,'toolbar'),plot=node('div');
   plot.setAttribute('aria-live','polite');chart.append(bar,plot);
   const chartSource=node('div');chart.append(chartSource);
   function show(i){
     chartSource.replaceChildren();
-    cite(chartSource,'dwFin','금액은 억 원 단위');const [label,values,p]=rows[i];
+    cite(chartSource,source,'금액은 억 원 단위');const [label,values,p]=rows[i];
     [...bar.children].forEach(b=>{b.classList.toggle('active',b.textContent===label);b.setAttribute('aria-pressed',String(b.textContent===label))});
     plot.replaceChildren();
     values.forEach((v,j)=>{
@@ -1017,13 +1104,14 @@ function dwFinance(cards){
   }
 
 
- panel.append(node('small','대원제약 연결 기준입니다. 증감률은 반올림 전 금액을 기준으로 계산했습니다.'));cite(panel,'dwFin');
+ panel.append(node('small',company+' 연결 기준입니다. 증감률은 반올림 전 금액을 기준으로 계산했습니다.'));cite(panel,source);
 }
-function render(){list();let p=el('detail');p.replaceChildren();let d=data[selected];if(!d){p.append(node('p','기업을 추가해 주세요.'));return}let h=node('section',undefined,'hero');h.append(node('div','COMPANY PROFILE','eyebrow'),node('h2',d.name),node('p',d.business||''),node('small',d.status||'미확인'));let a=node('div',undefined,'actions');a.append(btn(editing?'편집 완료':'정보 편집',()=>{editing=!editing;render()},'primary'));if(editing)a.append(btn('기업 삭제',()=>{if(confirm('삭제할까요?')){data.splice(selected,1);selected=0;editing=false;save();render()}}));let m=node('span',d.modality||'의약품 유형 미분류','modality');h.querySelector('h2').append(m);h.append(a);let links=node('div',undefined,'toolbar');for(let [k,t] of [['website','공식 홈페이지'],['careers','공식 채용 홈페이지'],['posting','개별 공고 (외부 게시본)']]){if(editing){let l=node('label',t);let inp=node('input');inp.value=d[k]||'';inp.oninput=()=>{d[k]=inp.value;save()};l.append(inp);links.append(l)}else if(/^https?:\/\//.test(d[k]||'')){let l=node('a',(d.name===dw.name||d.name===bd.name||d.name===ah.name)&&k==='posting'?'공식 채용공고':t,'linkbtn');l.href=d[k];l.target='_blank';l.rel='noopener noreferrer';links.append(l)}}h.append(links);if(!editing&&d.name===dw.name){cite(h,'dwIntro');cite(h,'dwJob')}if(!editing&&d.name===bd.name){cite(h,'bdIntro');cite(h,'bdJob')}if(!editing&&d.name===ah.name){cite(h,'biIntro');cite(h,'biJob')}if(!editing&&d.name===binex.name)cite(h,'intro');if(!editing&&d.name===seed.name){if(d.business===seed.business)cite(h,11);if(d.modality===seed.modality)cite(h,2)}p.append(h);let nav=node('div',undefined,'tabs');groups.forEach((g,i)=>nav.append(btn(g[0],()=>{tab=i;render();history.replaceState(null,'',location.pathname+location.search+(d.name===dw.name?'#daewon-'+binRoutes[i]:d.name===bd.name?'#bd-'+binRoutes[i]:d.name===ah.name?'#bi-ah-'+binRoutes[i]:d.name===binex.name?'#binex-'+binRoutes[i]:d.name===seed.name&&i===1?'#products':d.name===seed.name&&atlasTabs[g[0]]?'#'+atlasTabs[g[0]]:''))},i===tab?'active':'')));p.append(nav);let cards=node('div',undefined,'cards');const view=atlasTabs[groups[tab][0]];
+function render(){list();let p=el('detail');p.replaceChildren();let d=data[selected];if(!d){p.append(node('p','기업을 추가해 주세요.'));return}let h=node('section',undefined,'hero');h.append(node('div','COMPANY PROFILE','eyebrow'),node('h2',d.name),node('p',d.business||''),node('small',d.status||'미확인'));let a=node('div',undefined,'actions');a.append(btn(editing?'편집 완료':'정보 편집',()=>{editing=!editing;render()},'primary'));if(editing)a.append(btn('기업 삭제',()=>{if(confirm('삭제할까요?')){data.splice(selected,1);selected=0;editing=false;save();render()}}));let m=node('span',d.modality||'의약품 유형 미분류','modality');h.querySelector('h2').append(m);h.append(a);let links=node('div',undefined,'toolbar');for(let [k,t] of [['website','공식 홈페이지'],['careers','공식 채용 홈페이지'],['posting','개별 공고 (외부 게시본)']]){if(editing){let l=node('label',t);let inp=node('input');inp.value=d[k]||'';inp.oninput=()=>{d[k]=inp.value;save()};l.append(inp);links.append(l)}else if(/^https?:\/\//.test(d[k]||'')){let l=node('a',(d.name===dw.name||d.name===bd.name||d.name===ah.name)&&k==='posting'?'공식 채용공고':t,'linkbtn');l.href=d[k];l.target='_blank';l.rel='noopener noreferrer';links.append(l)}}h.append(links);if(!editing&&d.name===dw.name){cite(h,'dwIntro');cite(h,'dwJob')}if(!editing&&d.name===bd.name){cite(h,'bdIntro');cite(h,'bdJob')}if(!editing&&d.name===ah.name){cite(h,'biIntro');cite(h,'biJob')}if(!editing&&d.name===binex.name)cite(h,'intro');if(!editing&&d.name===seed.name){if(d.business===seed.business)cite(h,11);if(d.modality===seed.modality)cite(h,2)}p.append(h);let nav=node('div',undefined,'tabs');groups.forEach((g,i)=>nav.append(btn(g[0],()=>{tab=i;render();history.replaceState(null,'',location.pathname+location.search+(d.name===hu.name?'#huons-'+binRoutes[i]:d.name===dw.name?'#daewon-'+binRoutes[i]:d.name===bd.name?'#bd-'+binRoutes[i]:d.name===ah.name?'#bi-ah-'+binRoutes[i]:d.name===binex.name?'#binex-'+binRoutes[i]:d.name===seed.name&&i===1?'#products':d.name===seed.name&&atlasTabs[g[0]]?'#'+atlasTabs[g[0]]:''))},i===tab?'active':'')));p.append(nav);let cards=node('div',undefined,'cards');const view=atlasTabs[groups[tab][0]];
+if(d.name===hu.name&&Object.hasOwn(huAtlas,view)){atlasView(cards,view,false,false,false,false,true);p.append(cards);return}
 if(view==='export-plan'){exportPlan(cards,d);p.append(cards);return}
 if(view==='salary'){if(d.name===dw.name)dwPay(cards);else if(d.name===bd.name)bdPay(cards);else if(d.name===ah.name)ahPay(cards);else payView(cards,d);p.append(cards);return}if(view==='roles'){rolePanel(cards,d);p.append(cards);return}if(view==='fit'){showFit(cards,d);p.append(cards);return}if(view){if(d.name===dw.name)atlasView(cards,view,false,false,false,true);else if(d.name===bd.name)atlasView(cards,view,false,false,true);else if(d.name===ah.name)atlasView(cards,view,false,true);else if(d.name===binex.name)atlasView(cards,view,true);else if(d.name===seed.name)atlasView(cards,view);else cards.append(node('section','아직 확인한 자료가 없습니다.','tile wide'));p.append(cards);return}
 if(groups[tab][0]==='재무 분석'){
-if(d.name===dw.name)dwFinance(cards);else if(d.name===bd.name)bdFinance(cards);else if(d.name===ah.name)ahFinance(cards);else if(d.name===binex.name)binFinance(cards);else if(d.name==='유한양행') financials(cards);
+if(d.name===hu.name)companyFinance(cards,true);else if(d.name===dw.name)companyFinance(cards,false);else if(d.name===bd.name)bdFinance(cards);else if(d.name===ah.name)ahFinance(cards);else if(d.name===binex.name)binFinance(cards);else if(d.name==='유한양행') financials(cards);
 else cards.append(node('section','이 기업의 재무자료는 아직 등록되지 않았습니다.','tile wide'));
 p.append(cards);return}
 if(d.name===dw.name&&tab===1&&!editing){dwCodewon(cards);const link=node('a','코대원 홍콩 등록과 대원제약 수출입 품목 보기 →','wide linkbtn');link.href='#daewon-markets';cards.append(link)}
@@ -1032,10 +1120,13 @@ let fields=groups[tab][1];if(editing&&tab===0)fields=[['name','기업명'],['bus
  const other=(d.products||'').split('\n').filter(line=>line!==seed.products.split('\n')[0]).join('\n');
  if(other)sourcedText(c,k,other);
  c.append(related)
-}else if(k==='sources'&&d.name===dw.name&&d.sources===dw.sources){for(const id of Object.keys(dwRefs))cite(c,id)}else if(k==='sources'&&d.name===bd.name&&d.sources===bd.sources){for(const id of Object.keys(bdRefs))cite(c,id)}else if(k==='sources'&&d.name===ah.name&&d.sources===ah.sources){for(const id of Object.keys(ahRefs))cite(c,id)}else if(k==='sources'&&d.name===binex.name&&d.sources===binex.sources){for(const id of Object.keys(binRefs))cite(c,id)}else if(k==='sources'){if(d.name===seed.name)for(const id of Object.keys(sourceNames))cite(c,id);
-for(let url of (d[k]||'').split(/\n/)){if(d.name===seed.name&&sourceURLs.some((u,i)=>sourceNames[i]&&u.split('#')[0]===url))continue;if(!/^https?:\/\//.test(url))continue;let a=node('a',url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';c.append(a)}}else if(d.name===seed.name&&d[k]&&Object.hasOwn(evidence,k)){sourcedText(c,k,d[k])}else if(d[k]){let ul=node('ul');for(let line of d[k].split(/\n/).filter(x=>x.trim()))ul.append(node('li',line.replace(/^[-•]\s*/,'')));c.append(ul)}else c.append(node('p','아직 등록된 내용이 없습니다.'));if(!editing&&d.name===dw.name&&d[k]===dw[k])for(const id of dwFields[k]||[])cite(c,id);if(!editing&&d.name===bd.name&&d[k]===bd[k])for(const id of bdFields[k]||[])cite(c,id);if(!editing&&d.name===ah.name&&d[k]===ah[k])for(const id of ahFields[k]||[])cite(c,id);if(!editing&&d.name===binex.name&&d[k]===binex[k])for(const id of binFields[k]||[])cite(c,id);cards.append(c)}p.append(cards)}el('q').oninput=list;el('add').onclick=()=>{data.push({name:'새 기업',status:'미확인'});selected=data.length-1;tab=0;editing=true;save();render()};el('export').onclick=()=>{let a=node('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='company-archive.json';a.click();URL.revokeObjectURL(a.href)};el('load').onclick=()=>el('import').click();el('import').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v)||!v.every(x=>x&&typeof x.name==='string'))throw Error();if(confirm('현재 자료를 백업 내용으로 교체할까요?')){data=v;selected=0;editing=false;save();render()}}catch{alert('올바른 백업 파일이 아닙니다.')}};
+}else if(k==='sources'&&d.name===hu.name&&d.sources===hu.sources){for(const id of Object.keys(huRefs))cite(c,id)}else if(k==='sources'&&d.name===dw.name&&d.sources===dw.sources){for(const id of Object.keys(dwRefs))cite(c,id)}else if(k==='sources'&&d.name===bd.name&&d.sources===bd.sources){for(const id of Object.keys(bdRefs))cite(c,id)}else if(k==='sources'&&d.name===ah.name&&d.sources===ah.sources){for(const id of Object.keys(ahRefs))cite(c,id)}else if(k==='sources'&&d.name===binex.name&&d.sources===binex.sources){for(const id of Object.keys(binRefs))cite(c,id)}else if(k==='sources'){if(d.name===seed.name)for(const id of Object.keys(sourceNames))cite(c,id);
+for(let url of (d[k]||'').split(/\n/)){if(d.name===seed.name&&sourceURLs.some((u,i)=>sourceNames[i]&&u.split('#')[0]===url))continue;if(!/^https?:\/\//.test(url))continue;let a=node('a',url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';c.append(a)}}else if(d.name===seed.name&&d[k]&&Object.hasOwn(evidence,k)){sourcedText(c,k,d[k])}else if(d[k]){let ul=node('ul');for(let line of d[k].split(/\n/).filter(x=>x.trim()))ul.append(node('li',line.replace(/^[-•]\s*/,'')));c.append(ul)}else c.append(node('p','아직 등록된 내용이 없습니다.'));if(!editing&&d.name===hu.name&&d[k]===hu[k])for(const id of huFields[k]||[])cite(c,id);if(!editing&&d.name===dw.name&&d[k]===dw[k])for(const id of dwFields[k]||[])cite(c,id);if(!editing&&d.name===bd.name&&d[k]===bd[k])for(const id of bdFields[k]||[])cite(c,id);if(!editing&&d.name===ah.name&&d[k]===ah[k])for(const id of ahFields[k]||[])cite(c,id);if(!editing&&d.name===binex.name&&d[k]===binex[k])for(const id of binFields[k]||[])cite(c,id);cards.append(c)}p.append(cards)}el('q').oninput=list;el('add').onclick=()=>{data.push({name:'새 기업',status:'미확인'});selected=data.length-1;tab=0;editing=true;save();render()};el('export').onclick=()=>{let a=node('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='company-archive.json';a.click();URL.revokeObjectURL(a.href)};el('load').onclick=()=>el('import').click();el('import').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(!Array.isArray(v)||!v.every(x=>x&&typeof x.name==='string'))throw Error();if(confirm('현재 자료를 백업 내용으로 교체할까요?')){data=v;selected=0;editing=false;save();render()}}catch{alert('올바른 백업 파일이 아닙니다.')}};
 function atlasRoute(){
  const key=location.hash.slice(1);
+ if(key==='huons'||key.startsWith('huons-')){
+ const idx=data.findIndex(d=>d.name===hu.name);if(idx<0)return;
+ selected=idx;tab=Math.max(0,binRoutes.indexOf(key.slice(6)));editing=false;render();return;}
  if(key==='daewon'||key.startsWith('daewon-')){
  const idx=data.findIndex(d=>d.name===dw.name);if(idx<0)return;
  selected=idx;tab=Math.max(0,binRoutes.indexOf(key.slice(7)));editing=false;render();return;}
